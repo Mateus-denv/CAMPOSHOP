@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+
 USE campushop;
 
 INSERT INTO categoria (nome_categoria, descricao)

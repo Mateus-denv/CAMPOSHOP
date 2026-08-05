@@ -7,6 +7,7 @@ import { CadastroPage } from "@/pages/CadastroPage";
 import { CarrinhoPage } from "@/pages/CarrinhoPage";
 import { CategoriasPage } from "@/pages/CategoriasPage";
 import { ChatPage } from "@/pages/ChatPage";
+import { Layout } from "@/components/Layout";
 import { ContaPage } from "@/pages/ContaPage";
 import { EditarContaPage } from "@/pages/EditarContaPage";
 import { HomePage } from "@/pages/HomePage";
@@ -124,17 +125,12 @@ function App() {
 
   return (
     <Routes>
+      {/* Rotas públicas com layout (cada página já envolve seu conteúdo em <Layout>) */}
       <Route path="/" element={<Navigate to="/home" replace />} />
       <Route path="/home" element={<HomePage />} />
       <Route path="/categorias" element={<Navigate to="/produtos" replace />} />
       <Route path="/produtos" element={<CategoriasPage />} />
       <Route path="/produto/:id" element={<ProdutoDetalhePage />} />
-      <Route
-        path="/cadastrar-produto"
-        element={
-          usuario ? <CadastrarProdutoPage /> : <Navigate to="/login" replace />
-        }
-      />
       <Route path="/planos" element={<PlanosPage />} />
       <Route path="/ajuda" element={<AjudaPage />} />
       <Route path="/manual-usuario" element={<ManualUsuarioPage />} />
@@ -143,16 +139,20 @@ function App() {
       <Route path="/termos" element={<TermosPage />} />
       <Route path="/anunciar" element={<AnunciarPage />} />
 
+      {/* Rotas de autenticação - sem layout */}
       <Route path="/login" element={usuario ? <Navigate to="/produtos" replace /> : <LoginPage />} />
       <Route path="/cadastro" element={usuario ? <Navigate to="/produtos" replace /> : <CadastroPage />} />
       <Route path="/esqueci-senha" element={usuario ? <Navigate to="/produtos" replace /> : <EsqueciSenhaPage />} />
       <Route path="/redefinir-senha" element={usuario ? <Navigate to="/produtos" replace /> : <RedefinirSenhaPage />} />
 
+      {/* Rotas protegidas com layout (CadastrarProdutoPage não tem <Layout> próprio) */}
+      <Route path="/cadastrar-produto" element={usuario ? <Layout><CadastrarProdutoPage /></Layout> : <Navigate to="/login" replace />} />
       <Route path="/carrinho" element={usuario ? <CarrinhoPage /> : <Navigate to="/login" replace />} />
       <Route path="/pedidos" element={usuario ? <PedidosPage /> : <Navigate to="/login" replace />} />
       <Route path="/conta" element={usuario ? <ContaPage /> : <Navigate to="/login" replace />} />
       <Route path="/conta/editar" element={usuario ? <EditarContaPage /> : <Navigate to="/login" replace />} />
       <Route path="/chat" element={usuario ? <ChatPage /> : <Navigate to="/login" replace />} />
+
       <Route path="*" element={<Navigate to="/home" replace />} />
     </Routes>
   );
